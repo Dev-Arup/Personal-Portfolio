@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arup Ghosh | Portfolio</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: "Segoe UI", Tahoma, sans-serif; 
+      background: #f9f9f9; 
+      color: #333; 
+      line-height: 1.6; 
+    }
+
+    /* Navbar */
+    .navbar { 
+      display: flex; justify-content: space-between; align-items: center; 
+      padding: 15px 30px; background: #222; color: #fff; 
+      position: sticky; top: 0; z-index: 1000;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+    }
+    .logo { font-size: 1.4em; font-weight: bold; letter-spacing: 1px; color: #ff9800; }
+    .nav-links { list-style: none; display: flex; gap: 25px; }
+    .nav-links a { color: white; text-decoration: none; font-weight: 500; padding: 6px 10px; border-radius: 5px; transition: background 0.3s; }
+    .nav-links a:hover, .nav-links a.active { background: #ff9800; color: #fff; }
+
+    /* Sections */
+    section { display: none; padding: 70px 20px; max-width: 1000px; margin: auto; animation: fadeIn 0.5s ease-in-out; }
+    section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    section h2 { text-align: center; margin-bottom: 20px; font-size: 2em; color: #222; }
+
+    /* Home */
+    #home { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 80px 20px; }
+    .profile-pic { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 5px solid #ff9800; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+    #home h2 { font-size: 2em; margin-bottom: 15px; color: #222; }
+    #home p { max-width: 700px; font-size: 1.1em; margin-bottom: 20px; }
+
+    .social-links { display: flex; gap: 15px; }
+    .social-links a {
+      text-decoration: none;
+      background: #ff9800;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .social-links a:hover { background: #e68900; }
+
+    /* Projects */
+    .project-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .project-card {
+      background: white; padding: 20px; border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .project-card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.2); }
+    .project-card h3 { margin-bottom: 10px; color:#222; }
+    .project-card p { font-size: 0.95em; margin-bottom: 10px; }
+    .project-card a {
+      display: inline-block;
+      margin-top: 5px;
+      color: white;
+      background: #ff9800;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.9em;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    .project-card a:hover { background: #e68900; }
+
+    /* Contact */
+    form { display: flex; flex-direction: column; gap: 15px; max-width: 500px; margin: auto; }
+    input, textarea { padding: 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 1em; width: 100%; }
+    textarea { resize: vertical; min-height: 100px; }
+    button { background:#ff9800; color:white; padding:12px 25px; border-radius:30px; font-weight:bold; cursor: pointer; border: none; transition: background 0.3s; }
+    button:hover { background:#e68900; }
+
+    /* Footer */
+    footer { text-align:center; padding:20px; background:#222; color:white; margin-top:30px; }
+
+    /* Responsive */
+    @media(max-width:768px){
+      .nav-links { flex-direction: column; display: none; background:#222; position:absolute; top:60px; right:30px; padding:15px; border-radius:6px; }
+      .nav-links.show { display:flex; }
+      .menu-toggle { display:block; cursor:pointer; font-size:1.5em; }
+      #home { padding: 50px 15px; }
+    }
+    @media(min-width:769px){ .menu-toggle { display:none; } }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <h1 class="logo">Portfolio</h1>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('home')" class="active">Home</a></li>
+      <li><a href="#" onclick="showPage('about')">About</a></li>
+      <li><a href="#" onclick="showPage('projects')">Projects</a></li>
+      <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+    </ul>
+    <span class="menu-toggle" onclick="toggleMenu()">☰</span>
+  </nav>
+
+  <!-- Home -->
+  <section id="home" class="active">
+    <img src="C:\Users\ghosh\OneDrive\Desktop\Web Design\HTML\College programe\WhatsApp Image 2025-08-27 at 21.26.34_87b48cd2.jpg" alt="Arup Ghosh" class="profile-pic">
+    <h2>Hello, it’s me <span style="color:#ff9800;">Arup Ghosh</span></h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus sed eros id purus mattis ultricies. 
+       Donec facilisis, nisi vel tincidunt tincidunt, lacus lorem commodo urna, eu tincidunt lorem ipsum sed felis. 
+       Aenean sed libero nec nulla dignissim porttitor.</p>
+
+    <!-- Social Links -->
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/your-linkedin" target="_blank">LinkedIn</a>
+      <a href="https://github.com/your-github" target="_blank">GitHub</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I’m a web developer who loves crafting responsive, modern, and user-friendly websites.
+I enjoy turning creative ideas into digital experiences that people can interact with.
+My focus is on writing clean, efficient, and maintainable code that scales well.
+I am passionate about building applications that not only look great but also perform seamlessly.
+Every project I work on is an opportunity to learn something new and improve my skills.
+I follow best practices in UI/UX to ensure that users have a smooth and intuitive experience.
+Problem-solving and debugging are challenges I genuinely enjoy tackling in development.
+I stay updated with the latest web technologies to keep my work fresh and relevant.
+Collaboration and teamwork are values I bring to every project I take part in.
+Skills I work with: HTML, CSS, JavaScript, React, and Node.js.</p>
+    <p><b>Skills:</b> HTML, CSS, JavaScript, React, Node.js</p>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>My Projects</h2>
+    <div class="project-list">
+      <div class="project-card">
+        <h3>To-Do Lisit</h3>
+        <p>To-Do list it helps to remind you about your work .</p>
+        <a href="C:\Users\ghosh\OneDrive\Desktop\Web Design\HTML\College programe\Todolilst.html" target="_blank">View Project</a>
+      </div>
+      <div class="project-card">
+        <h3>Quiz App</h3>
+        <p>Interactive quiz app with timer, scoring, and feedback.</p>
+        <a href="C:\Users\ghosh\OneDrive\Desktop\Web Design\HTML\College programe\Quiz Competition.html" target="_blank">View Project</a>
+      </div>
+      <div class="project-card">
+        <h3>Filter project</h3>
+        <p>This is a filter that make your shoping good.</p>
+        <a href="C:\Users\ghosh\OneDrive\Desktop\Web Design\HTML\College programe\Sorting.html" target="_blank">View Project</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Arup Ghosh | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+      document.querySelectorAll(".nav-links a").forEach(a => a.classList.remove("active"));
+      event.target.classList.add("active");
+      document.querySelector(".nav-links").classList.remove("show");
+    }
+    function toggleMenu() {
+      document.querySelector(".nav-links").classList.toggle("show");
+    }
+  </script>
+</body>
+</html>
